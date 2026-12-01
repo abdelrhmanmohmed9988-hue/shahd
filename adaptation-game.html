@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة التكيف والبقاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dff3ff;--bg2:#fff4d6;--card:#fff;--ink:#27304a;--mute:#66708f;--line:#e3e8f5;--pri:#ff7a1a;--ok:#1fa968;--bad:#e5484d;--blue:#3b82f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14203a;--bg2:#1d1a33;--card:#1f2a4a;--ink:#f1f4ff;--mute:#aab4d6;--line:#33406b}}
+:root[data-theme="dark"]{--bg:#14203a;--bg2:#1d1a33;--card:#1f2a4a;--ink:#f1f4ff;--mute:#aab4d6;--line:#33406b}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;font-family:Cairo,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2));font-size:19px;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:3px solid var(--line)}
+.hud{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px;font-weight:900}
+.hud .sp{flex:1}.chip{background:var(--bg2);border-radius:99px;padding:0 14px;white-space:nowrap}
+.snd{border:0;background:none;font-size:26px;cursor:pointer}
+.pg{height:12px;background:var(--line)}#fill{height:100%;width:0;background:linear-gradient(90deg,#ffb347,var(--pri));border-radius:0 99px 99px 0;transition:width .5s}
+main{max-width:760px;margin:auto;padding:16px 14px 40px}
+.card{background:var(--card);border-radius:26px;padding:18px;box-shadow:0 6px 0 var(--line);text-align:center}
+.meta{color:var(--mute);font-weight:700;font-size:16px}
+h1{font-size:34px;margin:6px 0;font-weight:900}h2{font-size:28px;margin:8px 0;font-weight:900}
+.hero{border-radius:22px;margin:10px 0;padding:14px;display:flex;justify-content:center;align-items:center;min-height:150px}
+.big{font-size:96px;line-height:1.1;animation:bob 2.2s ease-in-out infinite}
+.sm{font-size:52px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.polar{background:linear-gradient(#bfe8ff,#f1fbff)}.desert{background:linear-gradient(#ffd37a,#ffeeb8)}.forest{background:linear-gradient(#8fe3a1,#d8f7c8)}.sea{background:linear-gradient(#6fc7ff,#bdeaff)}.warn{background:linear-gradient(#e6d5ff,#fbeaff)}
+.opts{display:grid;gap:10px;margin-top:10px}
+.btn{font:inherit;font-weight:900;font-size:21px;min-height:64px;border:0;border-radius:20px;padding:10px 18px;cursor:pointer;color:#fff;background:var(--pri);box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.o{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);text-align:center}
+.btn.ok{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}.btn.no{background:#ffe3e3!important;color:var(--bad)!important;border-color:var(--bad)!important}
+.btn.blue{background:var(--blue)}.btn.green{background:var(--ok)}.btn.purple{background:#8b5cf6}
+.btn:disabled{opacity:.6;cursor:default}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:480px){.row{grid-template-columns:1fr}.big{font-size:80px}h1{font-size:28px}}
+.fb{margin-top:12px;padding:12px 14px;border-radius:18px;font-weight:700;text-align:start}
+.fb.g{background:#dcf7e8;color:#12623f}.fb.r{background:#fff1d6;color:#7a4a00}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb.g{background:#17533a;color:#d7ffea}:root:not([data-theme="light"]) .fb.r{background:#5b4210;color:#ffeccb}}
+.timer{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}.timer i{display:block;height:100%;width:100%;background:var(--ok);transition:width .1s linear,background .3s}
+.cta{margin-top:14px;width:100%}
+input.nm{font:inherit;font-size:22px;text-align:center;width:100%;padding:12px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);margin-top:10px}
+input.nm:focus-visible,.btn:focus-visible,.snd:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.stars{font-size:44px;letter-spacing:4px}
+.sum{text-align:start;display:grid;gap:8px;margin-top:10px}.sum div{background:var(--bg2);border-radius:16px;padding:8px 14px;font-size:17px}
+.pop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;pointer-events:none;z-index:50;animation:pop .9s ease-out forwards}
+@keyframes pop{0%{transform:scale(.3);opacity:0}30%{opacity:1;transform:scale(1.2)}100%{transform:scale(1.6) translateY(-60px);opacity:0}}
+.cert{border:10px double #e0a100;border-radius:20px;background:#fffbe8;color:#3a2b00;padding:22px 14px;margin-top:12px}
+.cert h2{color:#b57a00}.cert .nm2{font-size:34px;font-weight:900;color:#d9480f;border-bottom:3px dotted #e0a100;display:inline-block;padding:0 20px}
+.noprint{}
+@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;inset:0;margin:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hud"><span class="chip">⭐ <span id="stars">0</span></span><span class="chip">🏅 <span id="pts">0</span></span><span class="sp"></span><button class="snd" id="snd" aria-label="تشغيل أو إيقاف الصوت">🔊</button></div>
+ <div class="pg"><div id="fill"></div></div>
+</header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),act={};
+let S,snd=true,AC;
+const show=h=>{app.innerHTML=h;window.scrollTo(0,0)};
+app.onclick=e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act[b.dataset.a](b.dataset.v)};
+$('#snd').onclick=()=>{snd=!snd;$('#snd').textContent=snd?'🔊':'🔇'};
+function beep(seq){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.9})}catch(e){}}
+const good=()=>beep([[523,.12],[659,.12],[784,.2]]),bad=()=>beep([[330,.18],[262,.25]]);
+function pop(em){const d=document.createElement('div');d.className='pop';d.textContent=em;document.body.append(d);setTimeout(()=>d.remove(),900)}
+function hud(p){$('#pts').textContent=S.pts;$('#stars').textContent=S.st.reduce((a,b)=>a+b,0);$('#fill').style.width=p+'%'}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const starsOf=(c,n)=>c===n?3:c/n>=.6?2:1;
+const GOOD=['أحسنت! 🎉','رائع جداً! 🌟','ممتاز يا بطل! 👏','إجابة صحيحة! 💪'];
+const rnd=a=>a[Math.random()*a.length|0];
+
+/* ---------- البيانات ---------- */
+const ENV=['🧊 البيئة القطبية الباردة','🏜️ الصحراء الحارة','🌴 الغابات الاستوائية'];
+const C1=[
+{e:'🐻‍❄️',n:'الدب القطبي',a:0,bg:'polar',f:'فراؤه الأبيض الكثيف وطبقة الدهون تحت جلده تحفظ حرارة جسمه في البرد الشديد.'},
+{e:'🦊',n:'ثعلب الفنك',a:1,bg:'desert',f:'أذناه الكبيرتان تطردان حرارة جسمه الزائدة، فيبقى باردًا في حرارة الصحراء.'},
+{e:'🐧',n:'البطريق',a:0,bg:'polar',f:'ريشه الكثيف المقاوم للماء وطبقة الدهون يدفئانه في الجليد.'},
+{e:'🐪',n:'الجمل',a:1,bg:'desert',f:'سنامه يخزن الدهون، ويتحمل العطش أيامًا طويلة في الصحراء.'},
+{e:'🌵',n:'نبات الصبار',a:1,bg:'desert',f:'ساقه تخزن الماء، وأوراقه الشوكية تقلل فقد الماء في الجو الحار.'},
+{e:'🦎',n:'حرباء النمر',a:2,bg:'forest',f:'تغيّر لونها لتختبئ بين أوراق الغابة الاستوائية وتحمي نفسها.'}];
+const C2=[
+['الفراء الأبيض الكثيف للدب القطبي',0,'تركيبي: هذه صفة في شكل جسمه.','🐻‍❄️'],
+['لهث ثعلب الفنك مثل الكلاب لتبريد جسمه',1,'سلوكي: هذا تصرف يفعله ليبرّد جسمه.','🦊'],
+['الأذنان الطويلتان لثعلب الفنك',0,'تركيبي: جزء من جسمه يساعده على التبريد.','👂'],
+['هجرة الطيور إلى المناطق الدافئة',1,'سلوكي: الطيور تتحرك وتسافر لتبقى حية.','🐦'],
+['عينا حرباء النمر تتحركان في اتجاهين مختلفين',0,'تركيبي: هذه صفة في تركيب عينيها.','👀'],
+['تغيير حرباء النمر لون حراشفها عند الشعور بالخطر',1,'سلوكي: تتصرف هكذا عند الخوف لتحمي نفسها.','🦎'],
+['اختباء سحلية الصحراء في مناطق الظل',1,'سلوكي: تختار مكانًا باردًا بتصرفها.','🦎'],
+['ظهر قرش الثور أسود وبطنه أبيض',0,'تركيبي: لون جسمه يخفيه عن الفريسة.','🦈'],
+['صيد قرش الثور ليلًا ونهارًا',1,'سلوكي: هذا تصرف يتبعه في وقت الصيد.','🦈'],
+['الأوراق الشوكية لنبات الصبار تقلل فقد الماء',0,'تركيبي: شكل الأوراق جزء من تركيب النبات.','🌵']];
+const C3=[
+{e:'🐧',bg:'polar',q:'كيف تتحمل أقدام البطريق الوقوف على الجليد طوال اليوم؟',o:['الدم الدافئ ينتقل في الأوعية الدموية إلى قدميه','لأن قدميه مغطاتان بحذاء من الصوف','لأن الجليد دافئ جدًا','لأنه لا يشعر بأي شيء'],a:0,f:'الدم الدافئ يسري في أوعية قدميه فتبقى دافئة.'},
+{e:'🦎',bg:'forest',q:'كيف تتخفى حرباء النمر وتلتقط الأشياء؟',o:['بأجنحة كبيرة وعضلات قوية','بالحراشيف الملونة والذيل الذي يشبه اليد','بالاختباء تحت الماء','بالصياح بصوت عالٍ'],a:1,f:'حراشيفها تغيّر لونها، وذيلها يمسك الأغصان كأنه يد.'},
+{e:'🐺',bg:'polar',q:'ما فائدة الأذنين الصغيرتين والسيقان القصيرة للثعلب القطبي؟',o:['تساعده على الجري أسرع','تجعله يبدو أكبر','تقلل فقدان حرارة جسمه في البرد','تساعده على السباحة'],a:2,f:'الأجزاء الصغيرة تعرّض سطحًا أقل للبرد، فيحتفظ بدفئه.'},
+{e:'🐟',bg:'sea',q:'كيف تتنفس الأسماك تحت الماء؟',o:['بالرئتين','بالخياشيم','بالأنف','بالجلد فقط'],a:1,f:'الخياشيم تأخذ الأكسجين المذاب في الماء.'},
+{e:'🏭',bg:'warn',q:'ماذا يحدث للكائنات الحية عند التلوث وقطع الأشجار؟',o:['تصبح أكثر سعادة','لا يتغير شيء','يتحسن طعامها','تتدمر بيئتها فيصعب عليها البقاء'],a:3,f:'الأنشطة البشرية الضارة تهدد بيئات الكائنات، فعلينا أن نحافظ عليها.'},
+{e:'🐪',bg:'desert',q:'ما فائدة السنام والرموش الطويلة للجمل في الصحراء؟',o:['السنام يخزن الدهون، والرموش تحمي العينين من الرمال','السنام للجلوس، والرموش للزينة','السنام يخزن الماء فقط والرموش تجذب الطعام','لا فائدة لهما'],a:0,f:'السنام مخزن دهون للطاقة، والرموش تحمي العينين من الرمال.'}];
+
+/* ---------- الشاشات ---------- */
+function intro(){S={pts:0,st:[0,0,0],name:''};hud(0);
+ show(`<div class="card"><div class="hero polar"><span class="big">🐻‍❄️</span><span class="big">🐪</span><span class="big">🦎</span></div><h1>رحلة التكيف والبقاء</h1><p>ساعد الكائنات الحية على البقاء في بيئاتها واجمع النجوم!</p><input class="nm" id="nm" maxlength="24" placeholder="اكتب اسمك هنا" aria-label="اسمك"><button class="btn cta" data-a="go">ابدأ المغامرة 🚀</button></div>`)}
+act.go=()=>{S.name=($('#nm').value||'').trim()||'بطل العلوم';beep([[523,.1],[784,.2]]);mcq(C1.map(o=>({e:o.e,bg:o.bg,t:o.n,q:'أين يعيش هذا الكائن؟',o:ENV,a:o.a,f:o.f})),0,'🌍 أعِد الكائن الحي إلى بيئته!',10,0,stage2)};
+
+function mcq(list,k,title,pts,prog,next){let I=0,first=true,c=0,done=false;
+ const r=()=>{const o=list[I];first=true;done=false;hud(prog+I*(25/list.length));
+  show(`<div class="card"><div class="meta">${title} • ${I+1} / ${list.length}</div><div class="hero ${o.bg}"><span class="big">${o.e}</span></div>${o.t?`<h2>${o.t}</h2>`:''}<p><b>${o.q}</b></p><div class="opts">${o.o.map((x,i)=>`<button class="btn o" data-a="pick" data-v="${i}">${x}</button>`).join('')}</div><div id="fb"></div></div>`)};
+ act.pick=v=>{if(done)return;const o=list[I],b=app.querySelector(`[data-v="${v}"]`),fb=$('#fb');
+  if(+v===o.a){done=true;b.classList.add('ok');if(first){S.pts+=pts;c++}hud(0);$('#fill').style.width=(prog+(I+1)*(25/list.length))+'%';good();pop('🌟');
+   app.querySelectorAll('.o').forEach(x=>x.disabled=true);
+   fb.innerHTML=`<div class="fb g">${rnd(GOOD)}<br>${o.f}</div><button class="btn green cta" data-a="nx">${I===list.length-1?'أنهيت المرحلة 🏁':'التالي ◀'}</button>`}
+  else{first=false;b.classList.add('no');b.disabled=true;bad();fb.innerHTML='<div class="fb r">قريب! 💛 فكّر مرة أخرى وجرّب إجابة ثانية.</div>'}};
+ act.nx=()=>{I++;if(I<list.length)r();else{S.st[k]=starsOf(c,list.length);hud(prog+25);gate(k,c,list.length,next)}};
+ r()}
+
+function gate(k,c,n,next){pop('🎉');show(`<div class="card"><h2>انتهت المرحلة ${k+1}!</h2><div class="hero warn"><span class="stars">${'⭐'.repeat(S.st[k])}${'☆'.repeat(3-S.st[k])}</span></div><p>أجبت صح من أول مرة على <b>${c}</b> من <b>${n}</b></p><button class="btn cta" data-a="nxs">${k<2?'المرحلة التالية ◀':'احصل على شهادتك 🏆'}</button></div>`);act.nxs=next}
+
+function stage2(){const L=shuf(C2);let I=0,c=0,left=10,tm,done=false;
+ const r=()=>{const o=L[I];left=10;done=false;hud(25+I*2.5);
+  show(`<div class="card"><div class="meta">⚡ تحدي: تكيف تركيبي أم سلوكي؟ • ${I+1} / ${L.length}</div><div class="hero forest"><span class="big">${o[3]}</span></div><h2>${o[0]}</h2><div class="timer"><i id="tb"></i></div><div class="row"><button class="btn blue" data-a="t" data-v="0">تكيف تركيبي 🧬</button><button class="btn purple" data-a="t" data-v="1">تكيف سلوكي 🧠</button></div><div id="fb"></div></div>`);
+  clearInterval(tm);tm=setInterval(()=>{left-=.1;const t=$('#tb');if(t){t.style.width=Math.max(0,left*10)+'%';if(left<4)t.style.background='var(--bad)'}if(left<=0)res(-1)},100)};
+ const res=v=>{if(done)return;done=true;clearInterval(tm);const o=L[I],ok=+v===o[1];app.querySelectorAll('.btn').forEach(x=>x.disabled=true);
+  let msg;if(ok){const bonus=left>5?5:0;S.pts+=10+bonus;c++;good();pop('🌟');msg=`<div class="fb g">${rnd(GOOD)} ${bonus?'(+5 نقاط سرعة ⚡)':''}<br>${o[2]}</div>`}
+  else{bad();msg=`<div class="fb r">${v==-1?'انتهى الوقت ⏰ ':'ليس تمامًا 💛 '}الإجابة الصحيحة هي ${o[1]?'سلوكي':'تركيبي'}.<br>${o[2]}</div>`}
+  hud(25+(I+1)*2.5);$('#fb').innerHTML=msg+`<button class="btn green cta" data-a="nx2">${I===L.length-1?'أنهيت المرحلة 🏁':'التالي ◀'}</button>`};
+ act.t=res;act.nx2=()=>{I++;if(I<L.length)r();else{S.st[1]=starsOf(c,L.length);hud(50);gate(1,c,L.length,stage3)}};
+ r()}
+function stage3(){mcq(C3.map(o=>({...o,t:''})),2,'🗺️ أكمل خريطة التكيف',15,50,end)}
+
+function end(){hud(100);const ts=S.st.reduce((a,b)=>a+b,0);pop('🏆');
+ show(`<div class="card"><div id="cert" class="cert"><h2>🏆 شهادة بطل العلوم 🏆</h2><p>تُمنح هذه الشهادة إلى البطل</p><div class="nm2" id="cn"></div><p>لإتقانه درس «التكيف والبقاء»</p><div class="stars">${'⭐'.repeat(ts)}</div><p><b>${S.pts}</b> نقطة • <b>${ts}</b> من 9 نجوم</p></div>
+ <h3>ماذا تعلمنا؟</h3><div class="sum"><div>🌱 <b>التكيف:</b> صفات أو سلوكيات تساعد الكائن الحي على البقاء في بيئته.</div><div>🧬 <b>التكيف التركيبي:</b> صفة في شكل الجسم، مثل فراء الدب وسنام الجمل.</div><div>🧠 <b>التكيف السلوكي:</b> تصرف يفعله الكائن، مثل الهجرة والاختباء في الظل.</div><div>🌍 <b>حافظ على البيئة:</b> التلوث وقطع الأشجار يهددان بقاء الكائنات.</div></div>
+ <div class="row"><button class="btn" data-a="pr">طباعة الشهادة 🖨️</button><button class="btn green" data-a="again">العب مرة أخرى 🔄</button></div></div>`);
+ $('#cn').textContent=S.name}
+act.pr=()=>window.print();act.again=intro;
+intro();
+</script>
+</body>
+</html>
